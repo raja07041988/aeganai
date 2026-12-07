@@ -1162,6 +1162,103 @@ html[lang="ta"] body {
     font-family: 'Inter', 'Noto Sans Tamil', 'Latha', sans-serif;
 }
 
+@media (min-width: 992px) {
+    html[lang="ta"] .navbar .navbar-nav .nav-item {
+        margin-right: 11px;
+    }
+
+    html[lang="ta"] .navbar .navbar-nav .nav-item .nav-link {
+        font-size: 0.88rem;
+        white-space: nowrap;
+    }
+
+    html[lang="ta"] .navbar .navbar-nav .nav-btn {
+        padding-left: 0.5rem !important;
+    }
+
+    html[lang="ta"] .navbar .navbar-nav .nav-btn a.btn {
+        font-size: 0.84rem;
+        padding: 0.45rem 0.9rem !important;
+        margin-left: 0.5rem !important;
+        white-space: nowrap;
+    }
+}
+
+/* Typographic Signboard for Vishnu Engineering (Est. 2015) */
+.vishnu-board {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(145deg, #0b162a 0%, #15243e 55%, #0e192d 100%);
+    color: #ffffff;
+    border: 2px solid rgba(246, 138, 10, 0.85);
+    border-radius: 6px;
+    padding: 24px 20px;
+    box-shadow: inset 0 0 0 6px rgba(255, 255, 255, 0.04), 0 8px 20px rgba(0, 0, 0, 0.14);
+    overflow: hidden;
+    user-select: none;
+}
+
+.vishnu-board::before {
+    content: "";
+    position: absolute;
+    inset: 8px;
+    border: 1px solid rgba(246, 138, 10, 0.35);
+    border-radius: 3px;
+    pointer-events: none;
+}
+
+.vishnu-board-est {
+    display: inline-block;
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #f68a0a;
+    border-bottom: 1px solid rgba(246, 138, 10, 0.55);
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+}
+
+.vishnu-board-title {
+    font-family: 'Jost', 'Inter', sans-serif;
+    font-size: clamp(1.25rem, 2.2vw, 1.65rem);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #ffffff;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.vishnu-board-sub {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: #cbd5e1;
+}
+
+.vishnu-board--blog {
+    width: 100%;
+    min-height: 240px;
+}
+
+.vishnu-board--timeline {
+    width: 100%;
+    max-width: 380px;
+    min-height: 175px;
+    margin-bottom: 14px;
+}
+
+.vishnu-board--feature {
+    width: 100%;
+    min-height: 300px;
+}
+
 
 
 
