@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+
+    <head>
+        <meta charset="utf-8">
+        <title>Aegan Anegan Industries - Leading Manufacturing Solutions</title>
+        <meta content="width=device-width, initial-scale=1.0" name="viewport">
+        <meta content="" name="keywords">
+        <meta content="" name="description">
+
+        <!-- Google Web Fonts -->
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Edu+TAS+Beginner:wght@400..700&family=Jost:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+
+        <!-- Icon Font Stylesheet -->
+        <link rel="stylesheet" href="https://use.fontawesome.com/releases/v5.15.4/css/all.css"/>
+        <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.4.1/font/bootstrap-icons.css" rel="stylesheet">
+
+        <!-- Libraries Stylesheet -->
+        <link rel="stylesheet" href="lib/animate/animate.min.css"/>
+        <link href="lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+
+
+        <!-- Customized Bootstrap Stylesheet -->
+        <link href="css/bootstrap.min.css" rel="stylesheet">
+
+        <!-- Template Stylesheet -->
+        <link href="css/style.css" rel="stylesheet">
+
+        <style>
+            /* body {
+              font-family: 'Segoe UI', sans-serif;
+              background-color: #f9fafb;
+              margin: 0;
+              padding: 40px 20px;
+            } */
+        
+            /* h1 {
+              text-align: center;
+              margin-bottom: 60px;
+              color: #2c3e50;
+            } */
+        
+            .timeline {
+              position: relative;
+              max-width: 1200px;
+              margin: 30px;
+              padding-left: 20px;
+            }
+        
+            /* Vertical Line */
+            .timeline::before {
+              content: '';
+              position: absolute;
+              left: 30px;
+              top: 0;
+              bottom: 0;
+              width: 4px;
+              background: #4CAF50;
+            }
+        
+            .timeline-item {
+              position: static;
+              margin-bottom: 60px;
+              opacity: 0;
+              transform: translateY(30px);
+              transition: all 0.6s ease;
+            }
+        
+            .timeline-item.show {
+              opacity: 1;
+              transform: translateY(0);
+            }
+        
+            .timeline-marker {
+              position: absolute;
+              left: 18px;
+              top: 0;
+              width: 24px;
+              height: 24px;
+              background-color: #4CAF50;
+              border-radius: 50%;
+              border: 4px solid white;
+              z-index: 1;
+            }
+        
+            .timeline-content {
+              margin-left: 60px;
+              background: white;
+              padding: 20px;
+              border-radius: 8px;
+              border-left: 6px solid #4CAF50;
+              position: relative;
+              box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+            }
+        
+            .timeline-content:hover .tooltip {
+              opacity: 1;
+              transform: translateY(-10px);
+            }
+        
+            .year {
+              font-weight: bold;
+              font-size: 1.2rem;
+              color: #4CAF50;
+              display: flex;
+              align-items: center;
+            }
+        
+            .icon {
+              margin-right: 10px;
+              font-size: 1.3rem;
+            }
+        
+            .growth {
+              margin-top: 6px;
+              font-size: 1rem;
+              color: #333;
+            }
+        
+            .tooltip {
+              position: absolute;
+              top: -45px;
+              left: 10px;
+              background: #333;
+              color: #fff;
+              padding: 8px 12px;
+              border-radius: 4px;
+              font-size: 0.85rem;
+              opacity: 0;
+              transform: translateY(0);
+              transition: all 0.3s ease;
+              white-space: nowrap;
+              pointer-events: none;
+            }
+        
+            /* SVG line between content and marker */
+            .timeline-content::before {
+              content: '';
+              position: absolute;
+              left: -22px;
+              top: 20px;
+              width: 22px;
+              height: 2px;
+              background: #4CAF50;
+            }
+        
+            /* @media screen and (max-width: 600px) {
+              .timeline-content {
+                margin-left: 40px;
+              }
+            } */
+          </style>
+
+  
+    </head>
+
+    <body>
+
+        <!-- Spinner Start -->
+        <div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+            <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+                <span class="sr-only">Loading...</span>
+            </div>
+        </div>
+        <!-- Spinner End -->
+        <!-- Mobile Topbar Strip (Visible on mobile & tablet) -->
+        <div class="container-fluid bg-dark text-white py-2 px-3 d-lg-none border-bottom border-secondary">
+            <div class="d-flex flex-wrap justify-content-between align-items-center">
+                <div class="small">
+                    <a href="tel:+918220501051" class="text-white me-3 text-decoration-none"><i class="fas fa-phone text-primary me-1"></i>+91 8220 50 10 51</a>
+                    <a href="mailto:aegananeganindustries@gmail.com" class="text-white text-decoration-none d-none d-sm-inline"><i class="fas fa-envelope text-primary me-1"></i>Email</a>
+                </div>
+                <div class="d-flex align-items-center">
+                    <div class="lang-switcher me-2" role="group" aria-label="Language toggle">
+                        <button type="button" class="btn-lang active" data-lang-btn="en">EN</button>
+                        <span class="lang-divider"></span>
+                        <button type="button" class="btn-lang" data-lang-btn="ta">தமிழ்</button>
+                    </div>
+                    <a class="text-primary me-3" href="https://www.facebook.com/people/Aegan-Anegan-Industries/100089567515004/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a class="text-primary me-3" href="https://www.instagram.com/aegan_anegan_industries/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                    <a class="text-success" href="https://wa.me/918220501051" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Navbar & Hero Start -->
+        <div class="container-fluid header-top">
+            <div class="container d-flex align-items-center">
+                <div class="d-flex align-items-center h-100 flex-shrink-0">
+                    <a href="index.html" class="navbar-brand d-flex align-items-center justify-content-center" style="height: 125px;">
+                        <h1 class="text-primary mb-0 d-flex align-items-center justify-content-center">
+                            <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 70px; height: auto; width: auto; max-width: 185px; object-fit: contain;">
+                        </h1>
+                    </a>
+                </div>
+                <div class="w-100 h-100 ps-lg-3">
+                    <div class="topbar px-0 py-2 d-none d-lg-block" style="height: 45px;">
+                        <div class="row gx-0 align-items-center">
+                            <div class="col-lg-8 text-center text-lg-start mb-lg-0">
+                                <div class="d-flex flex-wrap">
+                                    <div class="border-end border-primary pe-3">
+                                        <a href="tel:+918220501051" class="text-muted small"><i class="fas fa-phone text-primary me-2"></i>+91 8220 50 10 51</a>
+                                    </div>
+                                    <div class="ps-3 pe-3 border-end border-primary">
+                                        <a href="mailto:aegananeganindustries@gmail.com" class="text-muted small"><i class="fas fa-envelope text-primary me-2"></i>aegananeganindustries@gmail.com</a>
+                                    </div>
+                                    <div class="ps-3">
+                                        <a href="https://wa.me/918220501051" target="_blank" rel="noopener noreferrer" class="text-muted small"><i class="fab fa-whatsapp text-success me-1"></i>WhatsApp</a>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-4 text-center text-lg-end">
+                                <div class="d-flex justify-content-end align-items-center">
+                                    <div class="lang-switcher me-3" role="group" aria-label="Language toggle">
+                                        <button type="button" class="btn-lang active" data-lang-btn="en">EN</button>
+                                        <span class="lang-divider"></span>
+                                        <button type="button" class="btn-lang" data-lang-btn="ta">தமிழ்</button>
+                                    </div>
+                                    <a class="btn p-0 text-primary me-3" href="https://www.facebook.com/people/Aegan-Anegan-Industries/100089567515004/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                                    <a class="btn p-0 text-primary me-3" href="https://www.instagram.com/aegan_anegan_industries/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                                    <a class="btn p-0 text-success me-0" href="https://wa.me/918220501051" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="nav-bar px-0 py-lg-0" style="height: 80px;">
+                        <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
+                            <a href="index.html" class="navbar-brand-2 d-flex align-items-center justify-content-center">
+                                <h1 class="text-primary mb-0 d-flex align-items-center justify-content-center">
+                                    <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 54px; height: auto; width: auto; max-width: 138px; object-fit: contain;">
+                                </h1>
+                            </a>  
+                            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
+                                <span class="fa fa-bars"></span>
+                            </button>
+                            <div class="collapse navbar-collapse" id="navbarCollapse">
+                                <div class="navbar-nav mx-0 mx-lg-auto">
+                                    <a href="index.html" class="nav-item nav-link ">Home</a>
+                                    <a href="about.html" class="nav-item nav-link ">About</a>
+                                    <a href="products.html" class="nav-item nav-link ">Products</a>
+                                    <a href="blog.html" class="nav-item nav-link ">Blog</a>
+                                    <div class="nav-item dropdown">
+                                        <a href="#" class="nav-link active" data-bs-toggle="dropdown">
+                                            <span class="dropdown-toggle">Pages</span>
+                                        </a>
+                                        <div class="dropdown-menu">
+                                            <a href="history.html" class="dropdown-item active">Our History</a>
+                                            <a href="project.html" class="dropdown-item ">Our projects</a>
+                                            <a href="team.html" class="dropdown-item ">Our team</a>
+                                            <a href="testimonial.html" class="dropdown-item ">Testimonial</a>
+                                            <a href="subsidy.html" class="dropdown-item ">Subsidy</a>
+                                            <a href="gallery.html" class="dropdown-item ">Gallery</a>
+                                        </div>
+                                    </div>
+                                    <a href="contact.html" class="nav-item nav-link ">Contact</a>
+                                    <div class="nav-btn ps-3">
+                                        <a href="investors.html" class="btn btn-primary py-2 px-4 ms-0 ms-lg-3">Join as Investor</a>
+                                    </div>
+                                </div>
+                            </div>
+                        </nav>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Navbar & Hero End -->
+
+<!-- Header Start -->
+        <div class="container-fluid bg-breadcrumb">
+            <div class="container text-center py-5" style="max-width: 900px;">
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">History</h4>
+                <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
+                    <li class="breadcrumb-item"><a href="index.html">Home</a></li>
+                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
+                    <li class="breadcrumb-item active text-primary">History</li>
+                </ol>    
+            </div>
+        </div>
+        <!-- Header End -->
+
+
+        <!-- Contact Start -->
+        <div class="container-fluid contact bg-light py-5">
+            <div class="container py-5">
+                <div class="row g-5">
+                    <div class="col-lg-12 wow fadeInLeft" data-wow-delay="0.2s">
+                        <div>
+                            <h4 class="text-primary">📈 Company Growth Timeline</h4>                           
+                            <div class="row g-4 mb-1">
+                                <div class="col-12">
+                                    <div class="d-inline-flex bg-white w-100 p-4">
+                                        <!-- <i class="fas fa-map-marker-alt fa-2x text-primary me-4"></i> -->
+                                        <div>
+                                            <h4>🕰️ Our History</h4>
+                                            <!-- <p class="mb-0">123 North tower New York, USA</p> -->
+                                            <p><b>AEGAN ANEGAN INDUSTRIES PRIVATE LIMITED</b> carries a proud journey of 10+ years of experience that began in 2015.<br>
+                                            </p>
+                                        </div>                                        
+                                    </div>                                    
+                                </div>                              
+                            </div>
+
+                            <div class="row g-4">
+                                <div class="col-12">
+                                    <div class="d-inline-flex bg-white w-100 p-4">
+                                        <div class="timeline">
+                                            <div class="timeline-item">
+                                              <div class="timeline-marker"></div>
+                                              <div class="timeline-content">
+                                                <div class="tooltip">Origin of Vishnu Engineering</div>
+                                                <div style="display: flex;justify-content: center;">
+                                                    <img src="img/history/2015.png" class="img-fluid w-50" alt="Vishnu Engineering 2015" >
+                                                </div>
+                                                <div class="year"><span class="icon">🛢️</span>2015 – Vishnu Engineering – Entering the Oil Extraction Machinery Sector</div>
+                                                <div class="growth">Our journey began in 2015 as Vishnu Engineering, founded by Mr. Yuvaraja, venturing into manufacturing Wooden and Steel Rotary 
+                                                    Oil Extraction Machines, also known as Marachekku Machines. These machines promote healthy, chemical-free oil 
+                                                    production and gained wide trust for their engineering quality and durability.</div>
+                                              </div>
+                                            </div>
+                                        
+                                            <div class="timeline-item">
+                                              <div class="timeline-marker"></div>
+                                              <div class="timeline-content">
+                                                <div class="tooltip">Next Big Step</div>
+                                                <div style="display: flex;justify-content: center;">
+                                                    <img src="img/history/2018a.jpg" class="img-fluid w-50" alt="" >
+                                                </div>
+                                                <div class="year">🏗️ 2018 Onwards – Innovation &amp; Industrial Expansion</div>
+                                                <div class="growth">Led by Founder &amp; Director Yuvaraja, the business embraced innovation and expanded focus towards:<br>
+                                                    •	🌿 Organic and cold-pressed oil machinery<br>
+                                                    •	🏗️ Industrial and construction equipment R&amp;D<br>
+                                                    •	🧱 Heavy-duty machine fabrication &amp; hydraulic systems<br>
+                                                    •	🤝 Supply &amp; service for earth-moving machinery
+                                                    </div>
+                                              </div>
+                                            </div>
+                                        
+                                            <div class="timeline-item">
+                                              <div class="timeline-marker"></div>
+                                              <div class="timeline-content">
+                                                <div class="tooltip">AAI era Begins</div>
+                                                <div style="display: flex;justify-content: center;">
+                                                    <img src="img/history/2022a.jpg" class="img-fluid w-50" alt="" >
+                                                </div>
+                                                <div class="year">🏢 2022 – Birth of Aegan Anegan Industries Pvt. Ltd.</div>
+                                                <div class="growth">To meet modern industrial demands and expand globally, we officially formed Aegan Anegan Industries Private Limited.
+                                                    Built with the vision to "Blend Tradition with Technology", we now serve:<br>
+                                                    •	Agro Startups<br>
+                                                    •	MSMEs<br>
+                                                    •	Exporters of Natural Products<br>
+                                                    •	Organic Oil Brands<br>
+                                                    •	Industrial Machine Buyers
+                                                    </div>
+                                              </div>
+                                            </div>
+
+                                            <div class="timeline-item">
+                                                <div class="timeline-marker"></div>
+                                                <div class="timeline-content">
+                                                  <div class="tooltip">AAI Achievement</div>
+                                                  <div style="display: flex;justify-content: center;">
+                                                    <img src="img/history/2025.jpeg" class="img-fluid w-50" alt="" >
+                                                </div>
+                                                  <div class="year">🏢 2025 – 10+ Years of Experience &amp; Milestones</div>
+                                                  <div class="growth">
+                                                        •	Served 33+ satisfied customers across Tamil Nadu and beyond<br>
+                                                        •	Successfully installed both wooden and steel rotary oil extraction machines<br>
+                                                        •	Entered into R&amp;D for construction, industrial, and agri-machinery<br>
+                                                        •	Assisted clients in availing government subsidies like PMEGP, NEEDS, PMFME<br>
+                                                        •	Received trust and repeated orders from entrepreneurs, farmers, and MSMEs
+                                                      </div>
+                                                </div>
+                                              </div>
+
+                                          </div>                                       
+                                    </div>                                    
+                                </div>                              
+                            </div>
+
+                            <div class="row g-4 mt-1">
+                                <div class="col-12">
+                                    <div class="d-inline-flex bg-white w-100 p-4">
+                                        <div>
+                                            <p>✅ Our Foundation: We proudly honor our origin — <b>Vishnu Engineering (est. 2015)</b> — and continue its 10+ years of engineering dedication in everything we do.
+                                              </p>
+                                        </div>                                        
+                                    </div>                                    
+                                </div>                              
+                            </div>
+
+                            <script>
+                                // Fade-in animation when items scroll into view
+                                const items = document.querySelectorAll('.timeline-item');
+                                const observer = new IntersectionObserver(entries => {
+                                  entries.forEach(entry => {
+                                    if (entry.isIntersecting) {
+                                      entry.target.classList.add('show');
+                                    }
+                                  });
+                                }, { threshold: 0.3 });
+                            
+                                items.forEach(item => observer.observe(item));
+                              </script>
+
+                        </div>
+                    </div>                  
+                </div>
+            </div>
+        </div>
+        <!-- Contact End -->
+
+     <!-- Footer Start -->
+     <div class="container-fluid footer bg-dark py-5 wow fadeIn" data-wow-delay="0.2s">
+        <div class="container py-5">
+            <!-- <div class="row g-5 mb-5 align-items-center">
+                <div class="col-lg-7">
+                    <div class="position-relative mx-auto">
+                        <input class="form-control w-100 py-3 ps-4 pe-5" type="text" placeholder="Email address to Subscribe">
+                        <button type="button" class="btn btn-primary position-absolute top-0 end-0 py-2 px-4 mt-2 me-2">Subscribe</button>
+                    </div>
+                </div>
+                <div class="col-lg-5">
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-end">
+                        <a class="btn btn-light btn-md-square me-3" href="https://www.facebook.com/people/Aegan-Anegan-Industries/100089567515004/" target="_blank"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-light btn-md-square me-3" href=""><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-light btn-md-square me-3" href="https://www.instagram.com/aegan_anegan_industries/"><i class="fab fa-instagram"></i></a>
+                        <a class="btn btn-light btn-md-square me-0" href=""><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+            </div> -->
+            <div class="row g-5">
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <div class="footer-item" style="text-align: center;">
+                            <h3 class="text-white mb-4">
+                                <!-- <i class="fas fa-bolt text-primary me-3"></i> -->
+                                <img src="img/logo/text-logo.png" alt="Logo" style="height: 150px;width: 250px;"></i> 
+                                <!-- AeganAI -->
+                            </h3>
+                            <p class="mb-3">"Innovating Today, Creating Tomorrow for a Healthier Future."</p> 
+                        </div>
+                    </div>
+                    <div class="d-flex align-items-center justify-content-center justify-content-lg-center">
+                            <a class="btn btn-light btn-md-square me-3" href="https://www.facebook.com/people/Aegan-Anegan-Industries/100089567515004/" target="_blank" rel="noopener noreferrer" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                            <a class="btn btn-light btn-md-square me-3" href="https://www.instagram.com/aegan_anegan_industries/" target="_blank" rel="noopener noreferrer" title="Instagram"><i class="fab fa-instagram"></i></a>
+                            <a class="btn btn-light btn-md-square me-0" href="https://wa.me/918220501051" target="_blank" rel="noopener noreferrer" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+                        </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4">Quick Links</h4>
+                        <a href="index.html"> Home</a>
+                        <a href="about.html"> About us</a>
+                        <a href="service.html"> Service</a>
+                        <a href="testimonial.html"> Testimonial</a>
+                        <a href="contact.html"> Contact Us</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4">Top Selling Products</h4>
+                        <a href="Steel-Rotary-Oil-Extraction-Machine.html"> Steel Rotary OEM</a>
+                        <a href="Wooden-Rotary-Oil-Extraction-Machine.html"> Wooden Rotary OEM</a>
+                        <a href="Stone-and-Wood-Oil-Extraction-Machine.html"> Stone & Wood OEM</a>
+                        <a href="Wooden-Oil-Extraction-Machine.html"> Wooden OEM</a>
+                        <a href="Low-Height-Steel-Rotary-Oil-Extraction-Machine.html"> Low Height Steel Rotary OEM</a>
+                    </div>
+                </div>
+                <div class="col-md-6 col-lg-6 col-xl-3">
+                    <div class="footer-item d-flex flex-column">
+                        <h4 class="text-white mb-4">Contact Info</h4>
+                        <a href="https://maps.app.goo.gl/p2RMA1FtJCZV8CQFA" target="_blank" rel="noopener noreferrer"><i class="fa fa-map-marker-alt text-primary me-2"></i> <p data-i18n-address="multi"><b>AEGAN ANEGAN INDUSTRIES PRIVATE LIMITED</b><br>No. 176/1, South Street, C. Meyyur,<br>Thirukovilur to Thiruvennainallur Road,<br>Vilupuram District, Tamil Nadu - 605803.</p></a>
+                        <a href="mailto:aegananeganindustries@gmail.com"><i class="fas fa-envelope text-primary me-2"></i><br> aegananeganindustries@gmail.com</a>
+                        <!-- <a href="mailto:aegananeganindustries@gmail.com"><i class="fas fa-envelope text-primary me-2"></i> aegananeganindustries@gmail.com</a> -->
+                        <a href="tel:+918220501051"><i class="fas fa-phone text-primary me-2"></i> <br> +91 8220 50 10 51</a>
+                        <!-- <a href="tel:+918220501051" class="mb-3"><i class="fas fa-print text-primary me-2"></i> +91 8220 50 10 51</a> -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <!-- Footer End -->
+
+    
+    <!-- Copyright Start -->
+        <div class="container-fluid copyright py-4">
+            <div class="container">
+                <div class="row g-4 align-items-center">
+                    <div class="col-12 text-center text-body" data-i18n-copyright="1">
+                        <span>&copy; Aegan Anegan Industries Private Limited. All Rights Reserved. | Designed By <a class="border-bottom text-white" href="https://htmlcodex.com" target="_blank" rel="noopener noreferrer">HTML Codex</a></span>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <!-- Copyright End -->
+
+
+        
+
+
+        <!-- Back to Top -->
+        <a href="#" class="btn btn-primary btn-lg-square back-to-top"><i class="fa fa-arrow-up"></i></a>   
+
+        
+        <!-- JavaScript Libraries -->
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.4/jquery.min.js"></script>
+        <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.0.0/dist/js/bootstrap.bundle.min.js"></script>
+        <script src="lib/wow/wow.min.js"></script>
+        <script src="lib/easing/easing.min.js"></script>
+        <script src="lib/waypoints/waypoints.min.js"></script>
+        <script src="lib/owlcarousel/owl.carousel.min.js"></script>
+        
+
+        <!-- Template Javascript -->
+        <script src="js/main.js"></script>
+        <script src="js/translations.js"></script>
+    </body>
+
+</html>
