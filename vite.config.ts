@@ -1,7 +1,29 @@
-import { defineConfig } from 'vite';
+import { defineConfig, type Plugin } from 'vite';
 import { resolve } from 'path';
+import { cpSync, existsSync, mkdirSync, writeFileSync } from 'fs';
+
+function copyStaticAssetsPlugin(): Plugin {
+  return {
+    name: 'copy-static-assets',
+    closeBundle() {
+      const distDir = resolve(__dirname, 'dist');
+      mkdirSync(distDir, { recursive: true });
+
+      for (const dir of ['img', 'js', 'lib']) {
+        const src = resolve(__dirname, dir);
+        if (existsSync(src)) {
+          cpSync(src, resolve(distDir, dir), { recursive: true, force: true });
+        }
+      }
+
+      writeFileSync(resolve(distDir, '.nojekyll'), '');
+    },
+  };
+}
 
 export default defineConfig({
+  base: './',
+  plugins: [copyStaticAssetsPlugin()],
   server: {
     host: '0.0.0.0',
     port: 3000,
