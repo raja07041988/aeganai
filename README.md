@@ -1,6 +1,6 @@
 # AEGANAI.IN — Aegan Anegan Industries Private Limited
 
-Official website for **Aegan Anegan Industries Private Limited** (founded as *Vishnu Engineering* in 2015), specializing in the manufacturing of authentic Wooden and Steel Rotary Cold-Pressed Oil Extraction Machines in C. Meyyur, Vilupuram District, Tamil Nadu.
+Official website for **Aegan Anegan Industries Private Limited** (founded as *Vishnu Engineering*, established and GST-registered in October 2017), specializing in the manufacturing of authentic Wooden and Steel Rotary Cold-Pressed Oil Extraction Machines in C. Meyyur, Vilupuram District, Tamil Nadu.
 
 ## Website Architecture
 This website is built as a pure, lightweight **Multi-Page Static Website** using standard:
@@ -12,7 +12,7 @@ This website is built as a pure, lightweight **Multi-Page Static Website** using
 
 ## Page Structure
 1. `index.html` — **Home Page**: Company introduction, manufacturing focus, verified product highlights, and links to all core sections.
-2. `about.html` — **About Us**: Company vision, mission, 2015 Vishnu Engineering foundation, and 10+ years of experience.
+2. `about.html` — **About Us**: Company vision, mission, October 2017 Vishnu Engineering foundation, and 9+ years of experience.
 3. `products.html` — **Machinery & Specifications**: Technical details for Steel Rotary, Low Height Steel Rotary, Stone & Wood Hybrid, Wooden Rotary, and Wooden Oil Extraction Machines.
 4. `news.html` — **Product Updates & Bulletins**: Workshop updates, technical bulletins, and seasonal Vaagai wood notes.
 5. `service.html` — **Services & FAQ**: Oil Extraction Machine services, replacement Vaagai wood parts, electrical supply options, and subsidy documentation FAQs.
@@ -22,7 +22,7 @@ This website is built as a pure, lightweight **Multi-Page Static Website** using
 
 ## Verified Company Details
 - **Company Name:** Aegan Anegan Industries Private Limited
-- **Former Name:** Vishnu Engineering (est. 2015)
+- **Former Name:** Vishnu Engineering (est. October 2017)
 - **Founder & Director:** Yuvaraja
 - **Additional Director:** Loganathan
 - **Motto:** Creation with Innovation

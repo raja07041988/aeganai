@@ -44,9 +44,11 @@
         
             .timeline {
               position: relative;
+              width: 100%;
               max-width: 1200px;
-              margin: 30px;
+              margin: 20px auto;
               padding-left: 20px;
+              box-sizing: border-box;
             }
         
             /* Vertical Line */
@@ -61,8 +63,8 @@
             }
         
             .timeline-item {
-              position: static;
-              margin-bottom: 60px;
+              position: relative;
+              margin-bottom: 48px;
               opacity: 0;
               transform: translateY(30px);
               transition: all 0.6s ease;
@@ -75,8 +77,8 @@
         
             .timeline-marker {
               position: absolute;
-              left: 18px;
-              top: 0;
+              left: 0px;
+              top: 10px;
               width: 24px;
               height: 24px;
               background-color: #4CAF50;
@@ -86,13 +88,18 @@
             }
         
             .timeline-content {
-              margin-left: 60px;
+              margin-left: 48px;
               background: white;
               padding: 20px;
               border-radius: 8px;
               border-left: 6px solid #4CAF50;
               position: relative;
               box-shadow: 0 3px 8px rgba(0, 0, 0, 0.1);
+              width: auto;
+              max-width: calc(100% - 48px);
+              box-sizing: border-box;
+              overflow-wrap: break-word;
+              word-break: break-word;
             }
         
             .timeline-content:hover .tooltip {
@@ -105,11 +112,13 @@
               font-size: 1.2rem;
               color: #4CAF50;
               display: flex;
+              flex-wrap: wrap;
               align-items: center;
+              gap: 6px;
             }
         
             .icon {
-              margin-right: 10px;
+              margin-right: 6px;
               font-size: 1.3rem;
             }
         
@@ -131,7 +140,8 @@
               opacity: 0;
               transform: translateY(0);
               transition: all 0.3s ease;
-              white-space: nowrap;
+              max-width: 100%;
+              white-space: normal;
               pointer-events: none;
             }
         
@@ -146,11 +156,40 @@
               background: #4CAF50;
             }
         
-            /* @media screen and (max-width: 600px) {
-              .timeline-content {
-                margin-left: 40px;
+            @media screen and (max-width: 767px) {
+              .timeline {
+                margin: 12px 0;
+                padding-left: 12px;
               }
-            } */
+              .timeline::before {
+                left: 18px;
+              }
+              .timeline-marker {
+                left: -2px;
+                width: 18px;
+                height: 18px;
+                border-width: 3px;
+              }
+              .timeline-content {
+                margin-left: 24px;
+                max-width: calc(100% - 24px);
+                padding: 14px;
+              }
+              .timeline-content::before {
+                left: -14px;
+                width: 14px;
+              }
+              .timeline-content img.w-50 {
+                width: 100% !important;
+                max-width: 320px;
+              }
+              .year {
+                font-size: 1.05rem;
+              }
+              .tooltip {
+                display: none;
+              }
+            }
           </style>
 
   
@@ -229,7 +268,7 @@
                         <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
                             <a href="index.html" class="navbar-brand-2 d-flex align-items-center justify-content-center">
                                 <h1 class="text-primary mb-0 d-flex align-items-center justify-content-center">
-                                    <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 54px; height: auto; width: auto; max-width: 138px; object-fit: contain;">
+                                    <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 48px; height: auto; width: auto; max-width: 210px; object-fit: contain;">
                                 </h1>
                             </a>  
                             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -295,7 +334,7 @@
                                         <div>
                                             <h4>🕰️ Our History</h4>
                                             <!-- <p class="mb-0">123 North tower New York, USA</p> -->
-                                            <p data-lang="history_intro"><b>AEGAN ANEGAN INDUSTRIES PRIVATE LIMITED</b> carries a proud journey of 10+ years of experience that began in 2015.<br>
+                                            <p data-lang="history_intro"><b>AEGAN ANEGAN INDUSTRIES PRIVATE LIMITED</b> carries a proud journey of 9+ years of experience that began with Vishnu Engineering, established and GST-registered in October 2017.<br>
                                             </p>
                                         </div>                                        
                                     </div>                                    
@@ -311,14 +350,14 @@
                                               <div class="timeline-content">
                                                 <div class="tooltip">Origin of Vishnu Engineering</div>
                                                 <div style="display: flex;justify-content: center;">
-                                                    <div class="vishnu-board vishnu-board--timeline" role="img" aria-label="Vishnu Engineering Est. 2015">
-                                                        <span class="vishnu-board-est" data-lang="vishnu_est">EST. 2015</span>
+                                                    <div class="vishnu-board vishnu-board--timeline" role="img" aria-label="Vishnu Engineering Est. 2017">
+                                                        <span class="vishnu-board-est" data-lang="vishnu_est">EST. 2017</span>
                                                         <div class="vishnu-board-title" data-lang="vishnu_title">VISHNU ENGINEERING</div>
                                                         <div class="vishnu-board-sub" data-lang="vishnu_sub">Oil Extraction &amp; Agro Machinery</div>
                                                     </div>
                                                 </div>
-                                                <div class="year" data-lang="history_2015_title"><span class="icon">🛢️</span>2015 – Vishnu Engineering – Entering the Oil Extraction Machinery Sector</div>
-                                                <div class="growth" data-lang="history_2015_desc">Our journey began in 2015 as Vishnu Engineering, founded by Mr. Yuvaraja, venturing into manufacturing Wooden and Steel Rotary 
+                                                <div class="year" data-lang="history_2015_title"><span class="icon">🛢️</span>2017 – Vishnu Engineering – Entering the Oil Extraction Machinery Sector</div>
+                                                <div class="growth" data-lang="history_2015_desc">Our journey began with Vishnu Engineering, established and GST-registered in October 2017 by Mr. Yuvaraja, venturing into manufacturing Wooden and Steel Rotary 
                                                     Oil Extraction Machines, also known as Marachekku Machines. These machines promote healthy, chemical-free oil 
                                                     production and gained wide trust for their engineering quality and durability.</div>
                                               </div>
@@ -367,7 +406,7 @@
                                                   <div style="display: flex;justify-content: center;">
                                                     <img src="img/history/2025.jpeg" class="img-fluid w-50" alt="" >
                                                 </div>
-                                                  <div class="year">🏢 2025 – 10+ Years of Experience &amp; Milestones</div>
+                                                  <div class="year">🏢 2025 – 9+ Years of Experience &amp; Milestones</div>
                                                   <div class="growth">
                                                         •	Served 33+ satisfied customers across Tamil Nadu and beyond<br>
                                                         •	Successfully installed both wooden and steel rotary oil extraction machines<br>
@@ -387,7 +426,7 @@
                                 <div class="col-12">
                                     <div class="d-inline-flex bg-white w-100 p-4">
                                         <div>
-                                            <p>✅ Our Foundation: We proudly honor our origin — <b>Vishnu Engineering (est. 2015)</b> — and continue its 10+ years of engineering dedication in everything we do.
+                                            <p>✅ Our Foundation: We proudly honor our origin — <b>Vishnu Engineering (est. October 2017)</b> — and continue its 9+ years of engineering dedication in everything we do.
                                               </p>
                                         </div>                                        
                                     </div>                                    

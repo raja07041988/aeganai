@@ -29,87 +29,62 @@
         <link href="css/style.css" rel="stylesheet">
 
         <style>
-            /* body {
-              font-family: Arial, sans-serif;
-              margin: 0;
-              padding: 0;
-              background: #f5f5f5;
-            } */
-        
-            .gallery {
-              display: grid;
-              grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-              gap: 15px;
-              padding: 20px;
-              max-width: 1200px;
-              margin: auto;
-            }
-        
-            .gallery img {
-                width: 100%;
-                height: auto;
+            .gallery-card {
+                height: 100%;
+                display: flex;
+                flex-direction: column;
+                background: #ffffff;
                 border-radius: 10px;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-                transition: transform 0.3s ease, box-shadow 0.3s ease-in-out;
-            }
-        
-            .gallery img:hover {
-                transform: scale(1.07); /* Slight zoom */
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+                overflow: hidden;
+                border: 1px solid rgba(0, 0, 0, 0.08);
+                box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+                transition: transform 0.25s ease, box-shadow 0.25s ease;
             }
 
-            .image-shadow {
+            .gallery-card:hover {
+                transform: translateY(-4px);
+                box-shadow: 0 14px 28px rgba(0, 0, 0, 0.14);
+            }
+
+            .gallery-card-img-wrap {
+                background: #ffffff;
+                padding: 12px;
+                aspect-ratio: 1 / 1;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .gallery-card-img-wrap img {
                 width: 100%;
-                height: auto;
-                border-radius: 10px;
-                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
-                transition: transform 0.3s ease, box-shadow 0.3s ease-in-out;
+                height: 100%;
+                object-fit: contain;
             }
 
-            .image-shadow:hover {
-                transform: scale(1.07); /* Slight zoom */
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            }
-        
-            /* h1 {
-              text-align: center;
-              padding: 20px 0;
-            } */   
-             
-            .tooltip-container {
-                position: relative;
-                display: inline-block;
+            .gallery-card-caption {
+                padding: 12px 14px;
+                background: #f8f9fa;
+                border-top: 1px solid rgba(0, 0, 0, 0.06);
+                text-align: center;
+                flex: 1;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
             }
 
-            .tooltip-text {
-                visibility: hidden;
-            width: 180px;
-            background-color: rgba(0, 0, 0, 0.7);
-            color: #fff;
-            text-align: center;
-            border-radius: 6px;
-            padding: 8px;
-            position: absolute;
-            z-index: 10;
-            bottom: 10px; /* Distance from bottom of the image */
-            left: 50%;
-            transform: translateX(-50%);
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            font-size: 14px;
+            .gallery-card-caption h6 {
+                margin: 0 0 4px 0;
+                font-size: 0.95rem;
+                font-weight: 700;
+                color: #0b162a;
             }
 
-            .tooltip-container:hover .tooltip-text {
-                visibility: visible;
-                opacity: 1;
+            .gallery-card-caption p {
+                margin: 0;
+                font-size: 0.82rem;
+                color: #555e68;
+                line-height: 1.35;
             }
-
-            .tooltip-container:hover img {
-                transform: scale(1.07);
-                box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
-            }
-
-           
           </style>
 
 
@@ -188,7 +163,7 @@
                         <nav class="navbar navbar-expand-lg navbar-light d-flex justify-content-lg-end">
                             <a href="index.html" class="navbar-brand-2 d-flex align-items-center justify-content-center">
                                 <h1 class="text-primary mb-0 d-flex align-items-center justify-content-center">
-                                    <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 54px; height: auto; width: auto; max-width: 138px; object-fit: contain;">
+                                    <img src="img/logo/text-logo.png" alt="Aegan Anegan Industries Logo" style="max-height: 48px; height: auto; width: auto; max-width: 210px; object-fit: contain;">
                                 </h1>
                             </a>  
                             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse">
@@ -229,11 +204,11 @@
 <!-- Header Start -->
         <div class="container-fluid bg-breadcrumb">
             <div class="container text-center py-5" style="max-width: 900px;">
-                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s">Our Works</h4>
+                <h4 class="text-white display-4 mb-4 wow fadeInDown" data-wow-delay="0.1s" data-lang="nav_gallery">Gallery</h4>
                 <ol class="breadcrumb d-flex justify-content-center mb-0 wow fadeInDown" data-wow-delay="0.3s">
                     <li class="breadcrumb-item"><a href="index.html" data-lang="footer_home">Home</a></li>
-                    <li class="breadcrumb-item"><a href="#">Pages</a></li>
-                    <li class="breadcrumb-item active text-primary">Gallery</li>
+                    <li class="breadcrumb-item"><a href="#" data-lang="nav_pages">Pages</a></li>
+                    <li class="breadcrumb-item active text-primary" data-lang="nav_gallery">Gallery</li>
                 </ol>    
             </div>
         </div>
@@ -288,174 +263,195 @@
         </div> -->
         <!-- Gallery End -->
 
-         <!-- Gallery design2 Start -->
+        <!-- Gallery Start -->
         <div class="container-fluid team pb-5">
-            <div class="container pb-5" >
+            <div class="container pb-5">
                 <div class="d-flex flex-column mx-auto text-center mb-5 wow fadeInUp" data-wow-delay="0.2s" style="max-width: 800px;">
-                    <h4 class="text-primary mt-5">Gallery</h4>
+                    <h4 class="text-primary mt-5" data-lang="nav_gallery">Gallery</h4>
+                    <h2 class="display-6 mb-2" data-lang="gallery_heading">Our Machinery Showcase</h2>
+                    <p class="text-muted mb-0" data-lang="gallery_subheading">Distinct oil extraction machines and food-processing equipment engineered by Aegan Anegan Industries.</p>
                 </div>
-                <div class="row g-4" >
-
-                    <div class="col-md-6 col-lg-3 wow fadeInUp " data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/101.png" class="img-fluid w-100 image-shadow" alt="Rotary Oil Extraction Machine"> 
-                        <span class="tooltip-text">Rotary Oil Extraction Machine</span>
+                <div class="row g-4">
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/125.png" alt="Flagship Heavy-Duty Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Flagship Heavy-Duty Steel Rotary Machine</h6>
+                                <p>Stainless steel hopper with wooden pestle for commercial oil mills.</p>
+                            </div>
+                        </div>
                     </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/102.png" class="img-fluid w-100 image-shadow" alt="Wooden Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Wooden Rotary Oil Extraction Machine</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.8s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/103.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Steel Rotary Oil Extraction Machine</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/104.png" class="img-fluid w-100 image-shadow" alt="Wooden oil extraction machine">
-                        <span class="tooltip-text">Wooden oil extraction machine</span>
-                    </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/105.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Steel Rotary Oil Extraction Machine</span>
-                    </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/106.png" class="img-fluid w-100 image-shadow" alt="Mini flour mill unit"> 
-                        <span class="tooltip-text">Mini flour mill unit</span>
-                    </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/107.png" class="img-fluid w-100 image-shadow" alt="Iron Machine, Steel Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Rotary Oil Extraction Machine</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.8s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/108.png" class="img-fluid w-100 image-shadow" alt="Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Rotary Oil Extraction Machine</span>
-                    </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/103.png" alt="Commercial Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Commercial Steel Rotary Oil Extraction Machine</h6>
+                                <p>SS hopper and precision cast-iron drum with belt-drive flywheel.</p>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/109.png" class="img-fluid w-100 image-shadow" alt="Mini Instant Grinder">
-                        <span class="tooltip-text">Mini Instant Grinder</span>
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/101.png" alt="Standard Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Standard Rotary Oil Extraction Machine</h6>
+                                <p>Motorized belt-drive frame built for continuous cold-pressed output.</p>
+                            </div>
+                        </div>
                     </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/110.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary Oil Extraction Machine">
-                        <span class="tooltip-text">Rotary Oil Extraction Machine</span>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/102.png" alt="Cream Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Wooden Pestle Rotary Oil Extraction Machine</h6>
+                                <p>Enclosed gearbox frame with Vaagai wooden pestle assembly.</p>
+                            </div>
+                        </div>
                     </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/112.png" alt="Full Wooden Rotary Marachekku Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Full Wooden Rotary (Marachekku) Machine</h6>
+                                <p>Seasoned Vaagai wooden mortar with stainless steel collector tray.</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/111.png" class="img-fluid w-100 image-shadow" alt="Rotary oil extraction Machine"> 
-                        <span class="tooltip-text">Rotary Oil Extraction Machine</span>
-                    </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/112.png" class="img-fluid w-100 image-shadow" alt="SS. Wooden oil extraction Machine">
-                        <span class="tooltip-text">SS. Wooden oil extraction Machine</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.8s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/113.png" class="img-fluid w-100 image-shadow" alt="SS Model Iron checku">
-                        <span class="tooltip-text">SS Model Iron checku</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/114.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary oil extraction Machine">
-                        <span class="tooltip-text">Steel Rotary oil extraction Machine</span>
-                    </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/115.png" class="img-fluid w-100 image-shadow" alt="Rajeswari Bullet Flour Mill">
-                        <span class="tooltip-text">Rajeswari Bullet Flour Mill</span>
-                    </div>
-                    </div>
-
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/116.png" class="img-fluid w-100 image-shadow" alt="Stone CHEKU "> 
-                        <span class="tooltip-text">Stone CHEKU</span>
-                    </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/117.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary oil extraction Machine (ECCONOMY)">
-                        <span class="tooltip-text">Steel Rotary oil extraction Machine (ECCONOMY)</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.8s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/118.png" class="img-fluid w-100 image-shadow" alt="Rajeswari Bullet Flour Mill">
-                        <span class="tooltip-text">Rajeswari Bullet Flour Mill</span>
-                    </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/116.png" alt="Stone and Wood Rotary Chekku Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Stone &amp; Wood Rotary Chekku Machine</h6>
+                                <p>Hybrid granite mortar and wooden pestle for cool-temperature pressing.</p>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/119.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary oil extraction Machine (ECCONOMY)">
-                        <span class="tooltip-text">Steel Rotary oil extraction Machine (ECCONOMY)</span>
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/107.png" alt="Spring-Loaded Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Spring-Tension Rotary Oil Extraction Machine</h6>
+                                <p>Balanced pressure arm and SS hopper for groundnut and sesame seeds.</p>
+                            </div>
+                        </div>
                     </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/120.png" class="img-fluid w-100 image-shadow" alt="Iron Machine Rotary">
-                        <span class="tooltip-text">Iron Machine Rotary</span>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/108.png" alt="Vertical Compact Steel Rotary Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Compact Belt-Drive Steel Rotary Machine</h6>
+                                <p>Space-saving vertical stand design suited for retail oil outlets.</p>
+                            </div>
+                        </div>
                     </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/113.png" alt="Heavy-Duty Cast Iron Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Heavy-Duty Cast Iron Rotary Machine</h6>
+                                <p>Reinforced grey-iron body engineered for multi-shift oil pressing.</p>
+                            </div>
+                        </div>
                     </div>
-
-                    <!-- <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/121.png" class="img-fluid w-100 image-shadow" alt="Bullet Flour Mill"> 
-                        <span class="tooltip-text">Bullet Flour Mill</span>
-                    </div>
-                    </div>            -->
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/122.png" class="img-fluid w-100 image-shadow" alt="Iron Machine ">
-                        <span class="tooltip-text">Iron Machine</span>
-                    </div>
-                    </div>
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.8s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/123.png" class="img-fluid w-100 image-shadow" alt="Iron Machine ">
-                        <span class="tooltip-text">Iron Machine</span>
-                    </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/117.png" alt="Economy Model Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Economy Model Steel Rotary Machine</h6>
+                                <p>Cost-effective SS hopper rotary unit for rural startups and MSMEs.</p>
+                            </div>
+                        </div>
                     </div>
                     <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/124.png" class="img-fluid w-100 image-shadow" alt="Steel Rotary oil extraction Machine (ECCONOMY)">
-                        <span class="tooltip-text">Steel Rotary oil extraction Machine (ECCONOMY)</span>
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/120.png" alt="Industrial Grey Cast-Iron Rotary Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Industrial Grey Cast-Iron Rotary Unit</h6>
+                                <p>Low-vibration fabrication frame built for steady continuous torque.</p>
+                            </div>
+                        </div>
                     </div>
-                    </div>           
-                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.4s">
-                        <div class="tooltip-container">
-                        <img src="img/products/ed/125.png" class="img-fluid w-100 image-shadow" alt="Heavy duty Steel Rotary oil extraction Machine">
-                        <span class="tooltip-text">Heavy duty Steel Rotary oil extraction Machine</span>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/122.png" alt="Economy Steel Rotary Machine with Pulley">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Economy Steel Rotary Unit (Pulley Drive)</h6>
+                                <p>Compact channel-base assembly with heavy cast-iron drive pulley.</p>
+                            </div>
+                        </div>
                     </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.1s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/124.png" alt="Compact Green Steel Rotary Oil Extraction Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Compact Green Steel Rotary Machine</h6>
+                                <p>Direct-drive base frame ideal for small-batch cold-pressed oil shops.</p>
+                            </div>
+                        </div>
                     </div>
-                    
-                
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.15s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/106.png" alt="Commercial Pulverizer and Flour Mill Unit">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Commercial Flour Mill &amp; Pulverizer Unit</h6>
+                                <p>Stainless hopper grain milling unit for spices, grains, and pulses.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.2s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/109.png" alt="Mini Instant Flour Grinder">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Mini Instant Grinder</h6>
+                                <p>Compact single-phase motorized grinder for domestic and shop use.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6 col-lg-3 wow fadeInUp" data-wow-delay="0.25s">
+                        <div class="gallery-card">
+                            <div class="gallery-card-img-wrap">
+                                <img src="img/products/ed/115.png" alt="Bullet Flour Mill Machine">
+                            </div>
+                            <div class="gallery-card-caption">
+                                <h6>Bullet Flour Mill Machine</h6>
+                                <p>Cast-iron stand mill built for continuous masala and grain grinding.</p>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
-        <!-- Gallery design2 End -->
+        <!-- Gallery End -->
 
      <!-- Footer Start -->
      <div class="container-fluid footer bg-dark py-5 wow fadeIn" data-wow-delay="0.2s">
